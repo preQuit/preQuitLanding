@@ -1,33 +1,33 @@
 :root {
   --page: #ffffff;
-  --page-alt: #f7f6fc;
+  --page-alt: #f5f7fc;
   --surface: #ffffff;
-  --surface-sunken: #f4f2fb;
-  --ink: #1c1a2b;
-  --ink-soft: #55566b;
-  --ink-faint: #85869a;
-  --line: #e7e4f3;
-  --line-strong: #d7d2eb;
+  --surface-sunken: #f2f5fc;
+  --ink: #151a2b;
+  --ink-soft: #4f566b;
+  --ink-faint: #80879a;
+  --line: #e2e7f4;
+  --line-strong: #ccd6ec;
 
-  --accent: #8b3dff;
+  --accent: #0b4ed8;
   --accent-ink: #ffffff;
-  --accent-soft: #efe6ff;
-  --pill: #f1eefb;
-  --pill-hover: #e5dff7;
+  --accent-soft: #e3ecfd;
+  --pill: #eaf0fc;
+  --pill-hover: #dae4f8;
 
-  --sky-top: #b9a8f0;
-  --sky-mid: #c3c7f2;
-  --sky-low: #dceaf7;
-  --sky-blue: #9cc4f3;
+  --sky-top: #aeb2f0;
+  --sky-mid: #bcc9f3;
+  --sky-low: #dcebf8;
+  --sky-blue: #96c2f4;
   --sky-haze: #ffffff;
-  --sky-ink: #1a1826;
-  --sky-ink-soft: #4a4c63;
+  --sky-ink: #141827;
+  --sky-ink-soft: #454b63;
   --sky-glass: rgba(255, 252, 253, 0.58);
   --sky-glass-line: rgba(255, 255, 255, 0.5);
   --sky-glass-hover: rgba(255, 255, 255, 0.82);
 
-  --shadow-card: 0 1px 2px rgba(28, 26, 43, 0.04), 0 16px 36px rgba(28, 26, 43, 0.07);
-  --shadow-accent: 0 8px 20px rgba(139, 61, 255, 0.28);
+  --shadow-card: 0 1px 2px rgba(21, 26, 43, 0.04), 0 16px 36px rgba(21, 26, 43, 0.07);
+  --shadow-accent: 0 8px 20px rgba(11, 78, 216, 0.3);
 
   --radius-media: 18px;
   --radius-card: 16px;
@@ -45,34 +45,34 @@
 }
 
 [data-theme='dark'] {
-  --page: #131120;
-  --page-alt: #0d0c17;
-  --surface: #1a1829;
-  --surface-sunken: #141223;
-  --ink: #f1effa;
-  --ink-soft: #b7b3cf;
-  --ink-faint: #817da0;
-  --line: #2b2640;
-  --line-strong: #393252;
+  --page: #101420;
+  --page-alt: #0b0e17;
+  --surface: #161b29;
+  --surface-sunken: #121623;
+  --ink: #eff2fa;
+  --ink-soft: #b0b8cf;
+  --ink-faint: #7b84a0;
+  --line: #252d40;
+  --line-strong: #323c52;
 
-  --accent: #9d63ff;
-  --accent-soft: #261e3d;
-  --pill: #221d35;
-  --pill-hover: #2d2746;
+  --accent: #4b82ff;
+  --accent-soft: #15233f;
+  --pill: #1c2335;
+  --pill-hover: #262f46;
 
-  --sky-top: #2b2550;
-  --sky-mid: #262a4d;
-  --sky-low: #1b1a30;
-  --sky-blue: #2d3a66;
-  --sky-haze: #343060;
-  --sky-ink: #f4f2ff;
-  --sky-ink-soft: #c3bfdd;
+  --sky-top: #232a54;
+  --sky-mid: #222c4e;
+  --sky-low: #171c30;
+  --sky-blue: #273a66;
+  --sky-haze: #2b3362;
+  --sky-ink: #f2f4ff;
+  --sky-ink-soft: #bfc5dd;
   --sky-glass: rgba(32, 28, 54, 0.55);
   --sky-glass-line: rgba(255, 255, 255, 0.1);
   --sky-glass-hover: rgba(52, 46, 84, 0.85);
 
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 16px 36px rgba(0, 0, 0, 0.4);
-  --shadow-accent: 0 8px 20px rgba(139, 61, 255, 0.35);
+  --shadow-accent: 0 8px 20px rgba(75, 130, 255, 0.32);
 
   color-scheme: dark;
 }
