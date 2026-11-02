@@ -1,3 +1,4 @@
+import { appLinks } from '../config/appLinks';
 import styles from './Hero.module.css';
 
 const TOPICS = [
@@ -35,31 +36,60 @@ const SIGNALS = [
   { name: 'Recency', value: 0.62 },
 ] as const;
 
+const Underline = () => (
+  <svg className={styles.underline} viewBox="0 0 300 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
+    <path
+      d="M4 9.1c48-4.2 101-5.6 153-4.1 42 1.2 98 3.9 139 6.4"
+      stroke="currentColor"
+      strokeWidth="2.1"
+      strokeLinecap="round"
+    />
+    <path
+      d="M14 12.3c52-3.6 108-4.6 162-3.2 34 .9 84 2.8 118 4.4"
+      stroke="currentColor"
+      strokeWidth="1.3"
+      strokeLinecap="round"
+      opacity="0.45"
+    />
+  </svg>
+);
+
 export const Hero = () => (
-  <section id="top">
-    <div className={styles.hero}>
-      <h1 className={styles.title}>
-        The interest graph,
-        <br />
-        not the follower count.
-      </h1>
+  <>
+    <section id="top" className={styles.sky}>
+      <div className={styles.skyInner}>
+        <h1 className={styles.title}>
+          Follow{' '}
+          <em className={styles.em}>
+            your interests
+            <Underline />
+          </em>
+          .
+        </h1>
 
-      <p className={styles.lede}>
-        Most feeds show you whoever shouted loudest. PreQuit builds a picture of what you actually
-        care about, ranks everything against it, and tells you why each post reached you.
-      </p>
+        <p className={styles.lede}>
+          A feed ranked on what you actually care about, not on who shouted loudest.
+        </p>
 
-      <div className={styles.actions}>
-        <a className={styles.primary} href="#get">
-          Get PreQuit
-        </a>
-        <a className={styles.secondary} href="#product">
-          See how it works
-        </a>
+        <div className={styles.actions}>
+          <a className={styles.primary} href={appLinks.signUp}>
+            Get started
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
+          <a className={styles.secondary} href="#product">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1.6" stroke="currentColor" strokeWidth="1.3" />
+              <path d="M6.2 13.8h5a2.6 2.6 0 0 0 2.6-2.6v-5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+            </svg>
+            See how it works
+          </a>
+        </div>
       </div>
 
-      <p className={styles.note}>Free. No ads in the ranking.</p>
-    </div>
+      <img className={styles.art} src="/hero-art.webp" alt="" width={1000} height={1294} aria-hidden="true" />
+    </section>
 
     <div className={styles.stage}>
       <figure
@@ -123,7 +153,7 @@ export const Hero = () => (
         </div>
       </figure>
     </div>
-  </section>
+  </>
 );
 
 export default Hero;
