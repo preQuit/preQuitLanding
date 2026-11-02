@@ -23,10 +23,11 @@
 
 .heading {
   margin-top: 14px;
-  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.08;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 400;
+  letter-spacing: -0.018em;
+  line-height: 1.12;
   max-width: 20ch;
 }
 
@@ -281,7 +282,7 @@
   text-align: center;
   padding: clamp(48px, 6vw, 84px) clamp(22px, 4vw, 56px);
   border: 1px solid var(--line);
-  border-radius: clamp(16px, 2vw, 22px);
+  border-radius: clamp(20px, 2.4vw, 28px);
   background: var(--surface);
 }
 
@@ -289,7 +290,8 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
+  align-items: center;
+  gap: 16px;
   margin-top: 26px;
 }
 
@@ -297,22 +299,30 @@
 .ctaGhost {
   display: inline-flex;
   align-items: center;
-  height: 42px;
-  padding-inline: 20px;
-  border-radius: 8px;
+  height: 46px;
+  padding-inline: 22px;
+  border-radius: var(--radius-pill);
   font-size: 14.5px;
-  font-weight: 500;
-  letter-spacing: -0.012em;
+  font-weight: 550;
+  letter-spacing: -0.01em;
 }
 
 .ctaPrimary {
   background: var(--accent);
   color: var(--accent-ink);
+  font-weight: 600;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 35%, transparent);
+  transition: opacity 0.18s var(--ease), transform 0.18s var(--ease);
+}
+
+.ctaPrimary:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
 }
 
 .ctaGhost {
-  background: var(--pill);
-  color: var(--ink);
+  color: var(--ink-faint);
+  font-weight: 500;
 }
 
 .ctaNote {

@@ -1,3 +1,4 @@
+import { appLinks } from '../config/appLinks';
 import styles from './Sections.module.css';
 
 const STATS = [
@@ -231,8 +232,10 @@ export const Sections = () => (
             Pick a few topics you actually care about. The feed takes it from there.
           </p>
           <div className={styles.ctaActions}>
-            <span className={styles.ctaPrimary}>Coming to the App Store</span>
-            <span className={styles.ctaGhost}>Coming to Google Play</span>
+            <a className={styles.ctaPrimary} href={appLinks.signUp}>
+              Get started
+            </a>
+            <span className={styles.ctaGhost}>Mobile apps coming soon</span>
           </div>
           <p className={styles.ctaNote}>Free, and no advertising in the ranking.</p>
         </div>
