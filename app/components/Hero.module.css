@@ -192,33 +192,21 @@
 
 .media {
   position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-media);
-  border: 1px solid var(--line);
-  background: var(--surface-sunken);
-  box-shadow: var(--shadow-card);
-  aspect-ratio: 16 / 9;
 }
 
 .mediaInner {
-  position: absolute;
-  inset: 0;
   display: grid;
-  grid-template-columns: 206px 1fr 254px;
-  gap: 1px;
-  background: var(--line);
+  grid-template-columns: 190px 1fr 230px;
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: start;
 }
 
 .pane {
-  background: var(--page);
-  padding: 18px;
-  overflow: hidden;
+  min-width: 0;
 }
 
 .paneCenter {
-  background: var(--page);
-  padding: 18px clamp(14px, 2.2vw, 28px);
-  overflow: hidden;
+  min-width: 0;
 }
 
 .railLabel {
@@ -289,15 +277,8 @@
   border-color: transparent;
 }
 
-.post {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 13px;
-  background: var(--surface);
-}
-
 .post + .post {
-  margin-top: 9px;
+  margin-top: 26px;
 }
 
 .postTop {
@@ -408,15 +389,5 @@
 
   .pane {
     display: none;
-  }
-
-  .media {
-    aspect-ratio: 4 / 3;
-  }
-}
-
-@media (max-width: 640px) {
-  .media {
-    aspect-ratio: 3 / 4;
   }
 }
