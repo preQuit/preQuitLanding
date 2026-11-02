@@ -1,25 +1,17 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-
+import { appLinks } from '../config/appLinks';
 import { useTheme } from '../theme/useTheme';
 import styles from './Nav.module.css';
 
 const LINKS = [
-  { label: 'Product', href: '#product', hasMenu: true },
-  { label: 'Feed', href: '#feed', hasMenu: true },
-  { label: 'Search', href: '#search', hasMenu: true },
-  { label: 'Messages', href: '#messages', hasMenu: true },
-  { label: 'Engineering', href: '#engineering', hasMenu: true },
-  { label: 'Docs', href: '#engineering', hasMenu: true },
-  { label: 'Pricing', href: '#get', hasMenu: false },
+  { label: 'Product', href: '#product' },
+  { label: 'Feed', href: '#feed' },
+  { label: 'Search', href: '#search' },
+  { label: 'Messages', href: '#messages' },
+  { label: 'Engineering', href: '#engineering' },
+  { label: 'Community', href: '#get' },
 ] as const;
-
-const Chevron = () => (
-  <svg className={styles.chevron} viewBox="0 0 12 12" fill="none" aria-hidden="true">
-    <path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
 
 const SunIcon = () => (
   <svg className={styles.themeIcon} viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -46,24 +38,18 @@ const MoonIcon = () => (
 
 export const Nav = () => {
   const { theme, toggle, mounted } = useTheme();
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 4);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   return (
-    <header className={`${styles.nav} ${scrolled ? styles.navScrolled : ''}`}>
+    <header className={styles.nav}>
       <div className={styles.inner}>
         <a className={styles.brand} href="#top" aria-label="PreQuit home">
-          <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true">
-            <circle cx="16" cy="16" r="6.4" fill="currentColor" />
-            <circle cx="16" cy="16" r="11.2" fill="none" stroke="currentColor" strokeOpacity="0.28" />
-            <circle cx="16" cy="4.8" r="2.3" fill="currentColor" />
-          </svg>
+          <span className={styles.brandMark}>
+            <svg width="17" height="17" viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="18" r="6" fill="currentColor" />
+              <circle cx="16" cy="18" r="10.6" fill="none" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.6" />
+              <circle cx="16" cy="5.2" r="2.6" fill="currentColor" />
+            </svg>
+          </span>
           PreQuit
         </a>
 
@@ -71,7 +57,6 @@ export const Nav = () => {
           {LINKS.map(link => (
             <a key={link.label} className={styles.link} href={link.href}>
               {link.label}
-              {link.hasMenu ? <Chevron /> : null}
             </a>
           ))}
         </nav>
@@ -84,14 +69,11 @@ export const Nav = () => {
             aria-label={mounted ? `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme` : 'Switch theme'}>
             {mounted && theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
-          <a className={`${styles.pill} ${styles.enterprise}`} href="#get">
-            Enterprise
+          <a className={styles.login} href={appLinks.signIn}>
+            Log In
           </a>
-          <a className={styles.plain} href="#get">
-            Log in
-          </a>
-          <a className={styles.solid} href="#get">
-            Get PreQuit
+          <a className={styles.signup} href={appLinks.signUp}>
+            Sign Up
           </a>
         </div>
       </div>
