@@ -1,0 +1,21 @@
+@font-face {
+  font-family: 'Arexa';
+  src: url('/font/arexa/ArexaDemo-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.container { margin-bottom: 24px; }
+.title { position: relative; display: inline-block; font-family: 'Arexa', sans-serif; font-size: clamp(110px, 14vw, 190px); font-weight: 400; line-height: 1; letter-spacing: 0.02em; }
+.base { color: transparent; -webkit-text-stroke: 1px var(--primary); }
+.lit { position: absolute; inset: 0; background-position: center; background-size: cover; -webkit-background-clip: text; background-clip: text; color: transparent; pointer-events: none; transition: opacity 450ms var(--ease), filter 450ms var(--ease); }
+.outline { position: absolute; inset: 0; color: transparent; -webkit-text-stroke: 1.5px var(--primary); pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .title:hover .lit { opacity: 0.18; filter: brightness(0.4); }
+}
+@media (max-width: 900px) { .title { font-size: clamp(110px, 24vw, 190px); } }
+@media (max-width: 480px) {
+  .title { font-size: clamp(86px, 24vw, 116px); }
+}
+@media (prefers-reduced-motion: reduce) { .lit { display: none; } }

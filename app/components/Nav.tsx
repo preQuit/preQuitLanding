@@ -1,7 +1,7 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import { appLinks } from '../config/appLinks';
-import { useTheme } from '../theme/useTheme';
 import styles from './Nav.module.css';
 
 const LINKS = [
@@ -13,70 +13,78 @@ const LINKS = [
   { label: 'Community', href: '#get' },
 ] as const;
 
-const SunIcon = () => (
-  <svg className={styles.themeIcon} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <circle cx="12" cy="12" r="4.2" stroke="currentColor" strokeWidth="1.7" />
-    <path
-      d="M12 2.6v2.1M12 19.3v2.1M4.2 4.2l1.5 1.5M18.3 18.3l1.5 1.5M2.6 12h2.1M19.3 12h2.1M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
-const MoonIcon = () => (
-  <svg className={styles.themeIcon} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path
-      d="M20 13.4A8.2 8.2 0 1 1 10.6 4a6.6 6.6 0 0 0 9.4 9.4Z"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
 export const Nav = () => {
-  const { theme, toggle, mounted } = useTheme();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [primaryInView, setPrimaryInView] = useState(true);
+
+  useEffect(() => {
+    // Keep just one filled primary action visible in the page at a time.
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      });
+      setPrimaryInView(visible.size > 0);
+    }, { rootMargin: '-56px 0px 0px 0px' });
+    document.querySelectorAll('[data-primary-cta]').forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 769px)');
+    const closeOnDesktop = () => { if (desktop.matches) dialog.current?.close(); };
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => desktop.removeEventListener('change', closeOnDesktop);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previous; };
+  }, [menuOpen]);
 
   return (
     <header className={styles.nav}>
       <div className={styles.inner}>
-        <a className={styles.brand} href="#top" aria-label="PreQuit home">
-          <span className={styles.brandMark}>
-            <svg width="17" height="17" viewBox="0 0 32 32" aria-hidden="true">
-              <circle cx="16" cy="18" r="6" fill="currentColor" />
-              <circle cx="16" cy="18" r="10.6" fill="none" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.6" />
-              <circle cx="16" cy="5.2" r="2.6" fill="currentColor" />
-            </svg>
-          </span>
-          PreQuit
-        </a>
-
+        <button
+          className={styles.menuToggle}
+          type="button"
+          aria-label="Open navigation"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => { dialog.current?.showModal(); setMenuOpen(true); }}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
         <nav className={styles.links} aria-label="Primary">
-          {LINKS.map(link => (
-            <a key={link.label} className={styles.link} href={link.href}>
-              {link.label}
-            </a>
-          ))}
+          {LINKS.map(link => <a key={link.label} href={link.href}>{link.label}</a>)}
         </nav>
-
         <div className={styles.actions}>
-          <button
-            className={styles.themeToggle}
-            type="button"
-            onClick={toggle}
-            aria-label={mounted ? `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme` : 'Switch theme'}>
-            {mounted && theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-          </button>
-          <a className={styles.login} href={appLinks.signIn}>
-            Log In
-          </a>
-          <a className={styles.signup} href={appLinks.signUp}>
-            Sign Up
-          </a>
+          <a className={styles.login} href={appLinks.signIn}>Log in</a>
+          <a className={styles.signup} data-subdued={primaryInView} href={appLinks.signUp}>Sign up</a>
         </div>
       </div>
+
+      <dialog ref={dialog} id="mobile-navigation" className={styles.drawer} aria-label="Navigation" onClose={() => setMenuOpen(false)}>
+        <div className={styles.drawerTop}>
+          <button className={styles.close} type="button" aria-label="Close navigation" onClick={() => dialog.current?.close()}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+          <span className={styles.drawerTitle}>PreQuit</span>
+          <a className={styles.signup} href={appLinks.signUp}>Sign up</a>
+        </div>
+        <nav className={styles.mobileLinks} aria-label="Mobile">
+          {LINKS.map(link => (
+            <a key={link.label} href={link.href} onClick={() => dialog.current?.close()}>{link.label}<span aria-hidden="true">↗</span></a>
+          ))}
+          <a href={appLinks.signIn}>Log in<span aria-hidden="true">↗</span></a>
+        </nav>
+        <p className={styles.drawerNote}>Follow your interests.</p>
+      </dialog>
     </header>
   );
 };

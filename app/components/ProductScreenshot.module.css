@@ -1,0 +1,9 @@
+.frame { min-width: 0; overflow: hidden; border: 1px solid var(--hairline); border-radius: var(--radius-xl); background: var(--surface); }
+.bar { display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 16px; border-bottom: 1px solid var(--hairline); color: var(--mute); font-size: 11px; }
+.dots { display: flex; gap: 5px; }
+.dots i { width: 7px; height: 7px; border: 1px solid var(--hairline-strong); border-radius: 50%; background: var(--surface-card); }
+.view { margin-left: auto; }
+.imageLink { display: block; }
+.imageLink:focus-visible { outline-offset: -3px; }
+.imageLink img { width: 100%; height: auto; }
+.caption { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--hairline); color: var(--mute); font-size: 11px; letter-spacing: 0.1px; }

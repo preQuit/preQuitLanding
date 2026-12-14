@@ -1,5 +1,6 @@
 import { appLinks } from '../config/appLinks';
 import styles from './Sections.module.css';
+import ProductScreenshot from './ProductScreenshot';
 
 const STATS = [
   {
@@ -19,12 +20,6 @@ const STATS = [
     value: 'No ads',
     label: 'Nothing in the ranking is for sale, so relevance is the only thing being optimised for.',
   },
-] as const;
-
-const EXPERTS = [
-  { initial: 'A', name: 'Arch Wiki Gremlin', why: '34 posts on GRUB · 12 answers marked helpful', badge: 'Expert' },
-  { initial: 'D', name: 'Dual Boot Survivor', why: '19 posts on bootloaders · 8 marked helpful', badge: 'Expert' },
-  { initial: 'M', name: 'EFI Wrangler', why: '6 posts on os-prober · building evidence', badge: 'Emerging' },
 ] as const;
 
 const TILES = [
@@ -75,8 +70,9 @@ export const Sections = () => (
         </p>
 
         <div className={styles.stats}>
-          {STATS.map(stat => (
+          {STATS.map((stat, index) => (
             <div key={stat.value} className={styles.stat}>
+              <span className={styles.statNumber} aria-hidden="true">0{index + 1}</span>
               <p className={styles.statValue}>{stat.value}</p>
               <p className={styles.statLabel}>{stat.label}</p>
             </div>
@@ -85,7 +81,7 @@ export const Sections = () => (
       </div>
     </section>
 
-    <section className={`${styles.section} ${styles.sectionAlt}`} id="feed">
+    <section className={styles.section} id="feed">
       <div className={`${styles.shell} ${styles.split}`}>
         <div className={styles.splitText}>
           <p className={styles.eyebrow}>The feed</p>
@@ -105,22 +101,7 @@ export const Sections = () => (
         </div>
 
         <div className={styles.panel}>
-          <p className={styles.resultLabel} style={{ marginTop: 0 }}>
-            Ranking signals
-          </p>
-          {[
-            { name: 'Topic affinity', why: 'You engage with Linux and observability often', badge: '0.91' },
-            { name: 'Semantic match', why: 'Close to what you have been saving lately', badge: '0.84' },
-            { name: 'Quality', why: 'Sustained engagement from people with depth here', badge: '0.78' },
-          ].map(signal => (
-            <div key={signal.name} className={styles.person}>
-              <span className={styles.personMeta}>
-                <span className={styles.personName}>{signal.name}</span>
-                <span className={styles.personWhy}>{signal.why}</span>
-              </span>
-              <span className={styles.badge}>{signal.badge}</span>
-            </div>
-          ))}
+          <ProductScreenshot src="/screenshots/feed-detail.png" title="For you" alt="PreQuit feed with ranked posts and visible recommendation reasons." width={672} height={730} />
         </div>
       </div>
     </section>
@@ -144,30 +125,12 @@ export const Sections = () => (
         </div>
 
         <div className={styles.panel}>
-          <div className={styles.query}>
-            <svg className={styles.queryIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.6-3.6" />
-            </svg>
-            grub stopped detecting my other OS after an update
-          </div>
-
-          <p className={styles.resultLabel}>People who have solved this</p>
-          {EXPERTS.map(expert => (
-            <div key={expert.name} className={styles.person}>
-              <span className={styles.avatar}>{expert.initial}</span>
-              <span className={styles.personMeta}>
-                <span className={styles.personName}>{expert.name}</span>
-                <span className={styles.personWhy}>{expert.why}</span>
-              </span>
-              <span className={styles.badge}>{expert.badge}</span>
-            </div>
-          ))}
+          <ProductScreenshot src="/screenshots/search-detail.png" title="Search" alt="PreQuit search results for a GRUB bootloader problem, with matching topics and posts." width={896} height={650} />
         </div>
       </div>
     </section>
 
-    <section className={`${styles.section} ${styles.sectionAlt}`} id="messages">
+    <section className={styles.section} id="messages">
       <div className={`${styles.shell} ${styles.split}`}>
         <div className={styles.splitText}>
           <p className={styles.eyebrow}>Messages</p>
@@ -185,19 +148,7 @@ export const Sections = () => (
         </div>
 
         <div className={styles.panel}>
-          <div className={styles.thread}>
-            <p className={`${styles.bubble} ${styles.bubbleIn}`}>Your crumb shot looked unreal. What hydration?</p>
-            <p className={`${styles.bubble} ${styles.bubbleOut}`}>Ninety percent, twelve hour cold retard.</p>
-            <p className={`${styles.bubble} ${styles.bubbleIn}`}>Warm kitchen does most of the work honestly.</p>
-            <p className={`${styles.bubble} ${styles.bubbleOut}`}>Mine doubles in about eight hours. Clearly too cold.</p>
-          </div>
-          <p className={styles.lock}>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <rect x="4" y="11" width="16" height="10" rx="2.5" />
-              <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-            </svg>
-            Open because you follow each other
-          </p>
+          <ProductScreenshot src="/screenshots/messages.png" title="Messages" alt="PreQuit conversations and a direct message thread between two mutuals." width={1200} height={650} />
         </div>
       </div>
     </section>
@@ -232,7 +183,7 @@ export const Sections = () => (
             Pick a few topics you actually care about. The feed takes it from there.
           </p>
           <div className={styles.ctaActions}>
-            <a className={styles.ctaPrimary} href={appLinks.signUp}>
+            <a data-primary-cta className={styles.ctaPrimary} href={appLinks.signUp}>
               Get started
             </a>
             <span className={styles.ctaGhost}>Mobile apps coming soon</span>
@@ -242,28 +193,47 @@ export const Sections = () => (
       </div>
     </section>
 
-    <footer className={styles.footer}>
-      <div className={`${styles.shell} ${styles.footerInner}`}>
-        <span className={styles.footerBrand}>
-          <svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true">
-            <circle cx="16" cy="16" r="6.4" fill="currentColor" />
-            <circle cx="16" cy="4.8" r="2.3" fill="currentColor" />
-          </svg>
-          PreQuit
-        </span>
-
-        <nav className={styles.footerLinks} aria-label="Footer">
-          <a href="#product">Product</a>
-          <a href="#feed">Feed</a>
-          <a href="#search">Search</a>
-          <a href="#messages">Messages</a>
-          <a href="#engineering">Engineering</a>
-        </nav>
-
-        <span>Eye of the internet</span>
-      </div>
-    </footer>
   </>
 );
 
 export default Sections;
+
+
+export const Footer = () => (
+  <footer className={styles.footer}>
+    <div className={`${styles.shell} ${styles.footerInner}`}>
+      <div className={styles.footerIntro}>
+        <a href="#top" className={styles.footerBrand} aria-label="PreQuit home">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="18" r="6" fill="currentColor" />
+            <circle cx="16" cy="18" r="10.6" stroke="currentColor" strokeWidth="1.6" />
+            <circle cx="16" cy="5.2" r="2.6" fill="currentColor" />
+          </svg>
+          PreQuit
+        </a>
+        <p className={styles.footerTagline}>The eye of the internet.<br />Built around your interests.</p>
+      </div>
+      <nav className={styles.footerLinks} aria-label="Product links">
+        <h3>Product</h3>
+        <a href="#product">Overview</a>
+        <a href="#feed">Your feed</a>
+        <a href="#search">Search</a>
+        <a href="#messages">Messages</a>
+      </nav>
+      <nav className={styles.footerLinks} aria-label="Explore links">
+        <h3>Explore</h3>
+        <a href="#engineering">Engineering</a>
+        <a href="#get">Community</a>
+      </nav>
+      <nav className={styles.footerLinks} aria-label="Account links">
+        <h3>Get started</h3>
+        <a href={appLinks.signUp}>Create an account</a>
+        <a href={appLinks.signIn}>Log in</a>
+      </nav>
+    </div>
+    <div className={`${styles.shell} ${styles.footerBottom}`}>
+      <span>PreQuit</span>
+      <span>Your interests. Your people. No ads.</span>
+    </div>
+  </footer>
+);

@@ -1,18 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Newsreader } from 'next/font/google';
+import { Inter } from 'next/font/google';
 
 import './globals.css';
-import { ThemeScript } from './theme/ThemeScript';
 
 const sans = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });
-
-const serif = Newsreader({
-  subsets: ['latin'],
-  display: 'swap',
-  style: ['normal', 'italic'],
-  weight: ['400', '500'],
-  variable: '--font-serif',
-});
 
 export const metadata: Metadata = {
   title: 'PreQuit — the interest graph, not the follower count',
@@ -27,17 +18,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#aeb2f0' },
-    { media: '(prefers-color-scheme: dark)', color: '#232a54' },
-  ],
+  themeColor: '#07080a',
+  colorScheme: 'dark',
 };
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => (
-  <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
-    <head>
-      <ThemeScript />
-    </head>
+  <html lang="en" className={sans.variable} data-theme="dark">
     <body>{children}</body>
   </html>
 );
